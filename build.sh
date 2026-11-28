@@ -15,7 +15,7 @@ if xcodebuild -version >/dev/null 2>&1; then
   xcodebuild -quiet -project macos/LocalNVR.xcodeproj -scheme LocalNVR -configuration Release \
     -destination "generic/platform=macOS" -derivedDataPath "$WORK/DerivedData" ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO \
     MARKETING_VERSION="$VERSION" build
-  ditto "$WORK/DerivedData/Build/Products/Release/LocalNVR.app" "$APP"
+  ditto "$WORK/Xcode/Release/LocalNVR.app" "$APP"
 else
   echo "Xcode not found: building script-launcher app $VERSION…"
   mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/app"
@@ -39,7 +39,7 @@ rm -rf "$STAGE"
 # Only the DMG is kept: unregister and delete the built app copies so they
 # don't appear as extra "LocalNVR" apps in Launchpad/Spotlight.
 LSREG=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
-for a in "$APP" "$WORK/DerivedData/Build/Products/Release/LocalNVR.app"; do
+for a in "$APP" "$WORK/Xcode/Release/LocalNVR.app" "$WORK/Xcode/Debug/LocalNVR.app"; do
   [ -d "$a" ] && { "$LSREG" -u "$a" 2>/dev/null || true; rm -rf "$a"; }
 done
 echo "Built $OUT/LocalNVR-$VERSION-macOS.dmg"
