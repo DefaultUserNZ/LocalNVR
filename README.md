@@ -2,6 +2,11 @@
 
 # LocalNVR
 
+<p align="center">
+  <a href="https://github.com/DefaultUserNZ/LocalNVR/releases/latest/download/LocalNVR-macOS.dmg"><img alt="Download for macOS" src="https://img.shields.io/badge/Download-macOS%20DMG-1d4ed8?style=for-the-badge&logo=apple&logoColor=white"></a>
+  <br><sub>Universal: Apple Silicon and Intel · macOS 13+ · <a href="https://github.com/DefaultUserNZ/LocalNVR/releases">All releases</a></sub>
+</p>
+
 A fully local CCTV viewer for macOS that runs natively on Apple Silicon. It
 replaces the old Intel-only XMEye "VMS" desktop client: watch live cameras and
 play back and export recordings stored on XMEye / Xiongmai NVRs and DVRs,
@@ -35,8 +40,9 @@ viewer in its own window, with no browser needed.
 
 ## Install
 
-1. Download `LocalNVR-<version>-macOS.dmg` from
-   [Releases](../../releases/latest).
+1. **[Download LocalNVR-macOS.dmg](https://github.com/DefaultUserNZ/LocalNVR/releases/latest/download/LocalNVR-macOS.dmg)**,
+   which is always the newest version. Older versions are under
+   [Releases](https://github.com/DefaultUserNZ/LocalNVR/releases).
 2. Open the DMG and drag **LocalNVR** into **Applications**.
 3. The first time, **right-click LocalNVR → Open → Open**. The app isn't
    notarised by Apple. If macOS still blocks it, go to **System Settings →
@@ -80,7 +86,8 @@ Open `macos/LocalNVR.xcodeproj` in Xcode and press **Run**, or from Terminal:
 ```
 
 With Xcode installed, `build.sh` builds the native universal Swift app.
-Without Xcode, it falls back to a small script-launcher app that opens the
+For a release, also upload the DMG as `LocalNVR-macOS.dmg` so that the
+README's download button points at it. Without Xcode, `build.sh` falls back to a small script-launcher app that opens the
 viewer in Chrome or Safari. Bump `VERSION` in `app/server.py` before a release. To regenerate the icon from `icon/source.png`, run
 `python3 icon/make_icon.py && iconutil -c icns icon/LocalNVR.iconset -o icon/LocalNVR.icns`.
 
