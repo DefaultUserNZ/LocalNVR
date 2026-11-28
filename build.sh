@@ -1,22 +1,37 @@
 #!/bin/bash
-# Builds dist/LocalNVR.app and dist/LocalNVR-<version>-macOS.dmg from this folder.
-# Uses only tools that ship with macOS (no Xcode needed).
+# Builds dist/LocalNVR.app and dist/LocalNVR-<version>-macOS.dmg.
+#  - With Xcode installed: a native universal (Apple Silicon + Intel) Swift app
+#    from macos/LocalNVR.xcodeproj.
+#  - Without Xcode: a lightweight script-launcher app (opens in Chrome/Safari).
 set -euo pipefail
 cd "$(dirname "$0")"
 VERSION=$(sed -n "s/^VERSION = '\(.*\)'/\1/p" app/server.py)
 OUT=dist; APP="$OUT/LocalNVR.app"
-rm -rf "$OUT"; mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/app"
+rm -rf "$OUT"; mkdir -p "$OUT"
+find app -name __pycache__ -type d -prune -exec rm -rf {} +
 
-sed "s/__VERSION__/$VERSION/g" macos/Info.plist > "$APP/Contents/Info.plist"
-cp macos/launcher.sh "$APP/Contents/MacOS/LocalNVR"; chmod +x "$APP/Contents/MacOS/LocalNVR"
-cp icon/LocalNVR.icns "$APP/Contents/Resources/LocalNVR.icns"
-rsync -a --exclude '__pycache__' --exclude '*.pyc' --exclude 'config.json' --exclude '*.log' \
-  app/ "$APP/Contents/Resources/app/"
+if xcodebuild -version >/dev/null 2>&1; then
+  echo "Building native app $VERSION with Xcode…"
+  xcodebuild -quiet -project macos/LocalNVR.xcodeproj -scheme LocalNVR -configuration Release \
+    -destination "generic/platform=macOS" -derivedDataPath build/DerivedData ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO \
+    MARKETING_VERSION="$VERSION" build
+  ditto build/DerivedData/Build/Products/Release/LocalNVR.app "$APP"
+else
+  echo "Xcode not found: building script-launcher app $VERSION…"
+  mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/app"
+  sed "s/__VERSION__/$VERSION/g" macos/Info.plist > "$APP/Contents/Info.plist"
+  cp macos/launcher.sh "$APP/Contents/MacOS/LocalNVR"; chmod +x "$APP/Contents/MacOS/LocalNVR"
+  cp icon/LocalNVR.icns "$APP/Contents/Resources/LocalNVR.icns"
+  rsync -a --exclude '__pycache__' --exclude '*.pyc' --exclude 'config.json' --exclude '*.log' \
+    app/ "$APP/Contents/Resources/app/"
+fi
 xattr -cr "$APP"
-codesign --force --deep --sign - "$APP" 2>/dev/null || echo "note: codesign unavailable, app left unsigned"
+codesign --force --deep --sign - "$APP"
 
-# Disk image with a drag-to-Applications shortcut
-STAGE=$(mktemp -d); cp -R "$APP" "$STAGE/"; ln -s /Applications "$STAGE/Applications"
+# Never ship anyone's settings
+if find "$APP" -name config.json -o -name '*.log' | grep -q .; then echo "refusing: settings/log in bundle" >&2; exit 1; fi
+
+STAGE=$(mktemp -d); ditto "$APP" "$STAGE/LocalNVR.app"; ln -s /Applications "$STAGE/Applications"
 hdiutil create -quiet -volname "LocalNVR $VERSION" -srcfolder "$STAGE" -fs HFS+ -format UDZO \
   -ov "$OUT/LocalNVR-$VERSION-macOS.dmg"
 rm -rf "$STAGE"

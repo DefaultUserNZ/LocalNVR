@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 — 2026-11-29
+- Native macOS app built with Xcode (Swift + WebKit), universal for Apple Silicon and Intel
+- Its own window and no browser needed; Chrome is no longer required
+- Native menus: Live / Playback / Devices (⌘1–3), Reload, zoom, full screen, Open Exports Folder
+- The server starts and stops with the app; an existing server is reused
+- Snapshots save through a standard Save dialog; links open in your default browser
+- Clear message with a download link if Python 3 is missing
+
 ## 1.0.0 — 2026-11-29
 First release.
 - Live view of XMEye NVRs, ONVIF, RTSP and MJPEG cameras, in layouts from 1 to 36 tiles

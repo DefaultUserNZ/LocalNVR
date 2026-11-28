@@ -7,8 +7,9 @@ replaces the old Intel-only XMEye "VMS" desktop client: watch live cameras and
 play back and export recordings stored on XMEye / Xiongmai NVRs and DVRs,
 without any cloud account.
 
-Nothing leaves your network. The app runs a small server on `127.0.0.1` and
-shows the viewer in its own window.
+Nothing leaves your network. LocalNVR is a native macOS app (universal:
+Apple Silicon and Intel). It runs a small server on `127.0.0.1` and shows the
+viewer in its own window, with no browser needed.
 
 ## Features
 
@@ -27,8 +28,10 @@ shows the viewer in its own window.
   - Any RTSP camera (`rtsp://…`, H.264 or H.265)
   - MJPEG HTTP cameras, such as ESP32-CAM `http://…:81/stream`
 - **Light, Dark and Auto themes.**
-- Hardware video decoding in the browser engine (WebCodecs). It needs no
-  ffmpeg and nothing besides Python.
+- Hardware video decoding through WebKit (WebCodecs). It needs no ffmpeg and
+  nothing besides Python.
+- Native menus and shortcuts: ⌘1/⌘2/⌘3 switch views, ⌃⌘F enters full screen,
+  and ⇧⌘E opens the exports folder.
 
 ## Install
 
@@ -47,8 +50,6 @@ shows the viewer in its own window.
   [python.org](https://www.python.org/downloads/macos/) or with
   `brew install python`. LocalNVR uses only the standard library, so you don't
   need to install any packages.
-- Google Chrome is recommended: LocalNVR opens in a clean app window. Without
-  Chrome it opens in your default browser.
 
 ## Your settings and privacy
 
@@ -72,12 +73,15 @@ python3 app/server.py          # then open http://127.0.0.1:8765
 
 ## Build the Mac app and DMG
 
+Open `macos/LocalNVR.xcodeproj` in Xcode and press **Run**, or from Terminal:
+
 ```bash
 ./build.sh                     # creates dist/LocalNVR.app and dist/LocalNVR-<version>-macOS.dmg
 ```
 
-This uses only built-in macOS tools (`hdiutil`, `codesign` ad-hoc). Xcode isn't
-needed. To regenerate the icon from `icon/source.png`, run
+With Xcode installed, `build.sh` builds the native universal Swift app.
+Without Xcode, it falls back to a small script-launcher app that opens the
+viewer in Chrome or Safari. Bump `VERSION` in `app/server.py` before a release. To regenerate the icon from `icon/source.png`, run
 `python3 icon/make_icon.py && iconutil -c icns icon/LocalNVR.iconset -o icon/LocalNVR.icns`.
 
 ## Project layout
@@ -90,7 +94,8 @@ needed. To regenerate the icon from `icon/source.png`, run
 | `app/onvif.py` | ONVIF discovery and stream URIs |
 | `app/codecs_util.py` | H.264/H.265 parsing and the MP4 writer |
 | `app/static/` | Viewer UI (HTML/CSS/JS, WebCodecs player) |
-| `macos/` | App bundle launcher and Info.plist |
+| `macos/LocalNVR.xcodeproj`, `macos/LocalNVR/` | Native Swift app: window, menus, server start/stop |
+| `macos/launcher.sh` | Fallback script launcher, used when Xcode isn't available |
 | `icon/` | App icon source and generator |
 
 ## Disclaimer
