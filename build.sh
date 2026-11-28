@@ -6,16 +6,16 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 VERSION=$(sed -n "s/^VERSION = '\(.*\)'/\1/p" app/server.py)
-OUT=dist; APP="$OUT/LocalNVR.app"
-rm -rf "$OUT"; mkdir -p "$OUT"
+OUT=dist; WORK=build.noindex; APP="$WORK/LocalNVR.app"
+rm -rf "$OUT" "$WORK/LocalNVR.app"; mkdir -p "$OUT" "$WORK"
 find app -name __pycache__ -type d -prune -exec rm -rf {} +
 
 if xcodebuild -version >/dev/null 2>&1; then
   echo "Building native app $VERSION with Xcode…"
   xcodebuild -quiet -project macos/LocalNVR.xcodeproj -scheme LocalNVR -configuration Release \
-    -destination "generic/platform=macOS" -derivedDataPath build/DerivedData ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO \
+    -destination "generic/platform=macOS" -derivedDataPath "$WORK/DerivedData" ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO \
     MARKETING_VERSION="$VERSION" build
-  ditto build/DerivedData/Build/Products/Release/LocalNVR.app "$APP"
+  ditto "$WORK/DerivedData/Build/Products/Release/LocalNVR.app" "$APP"
 else
   echo "Xcode not found: building script-launcher app $VERSION…"
   mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/app"
@@ -36,4 +36,11 @@ hdiutil create -quiet -volname "LocalNVR $VERSION" -srcfolder "$STAGE" -fs HFS+ 
   -ov "$OUT/LocalNVR-$VERSION-macOS.dmg"
 rm -rf "$STAGE"
 (cd "$OUT" && shasum -a 256 "LocalNVR-$VERSION-macOS.dmg" > "LocalNVR-$VERSION-macOS.dmg.sha256")
-echo "Built $APP and $OUT/LocalNVR-$VERSION-macOS.dmg"
+# Only the DMG is kept: unregister and delete the built app copies so they
+# don't appear as extra "LocalNVR" apps in Launchpad/Spotlight.
+LSREG=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
+for a in "$APP" "$WORK/DerivedData/Build/Products/Release/LocalNVR.app"; do
+  [ -d "$a" ] && { "$LSREG" -u "$a" 2>/dev/null || true; rm -rf "$a"; }
+done
+echo "Built $OUT/LocalNVR-$VERSION-macOS.dmg"
+echo "Install: open the DMG and drag LocalNVR to Applications (or: ditto from the mounted DMG)."
