@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 — 2026-11-29
+- Fix: recording playback showed a black screen, and exports failed, on NVRs whose
+  firmware flags the codec byte (e.g. `0x13` for H.265). The codec is now read from
+  the low nibble, with a fallback that checks the video data itself.
+  This also fixes live view over the NVR protocol on those models.
+
 ## 1.1.0 — 2026-11-29
 - Native macOS app built with Xcode (Swift + WebKit), universal for Apple Silicon and Intel
 - Its own window and no browser needed; Chrome is no longer required

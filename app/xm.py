@@ -296,6 +296,23 @@ def _xm_datetime(v):
 CODEC_BY_ID = {2: 'h264', 3: 'h265'}
 
 
+def codec_from_header(media, payload):
+    """Codec of an I-frame. Newer firmware sets flag bits in the high nibble
+    (e.g. 0x12 / 0x13), so use the low nibble, then fall back to sniffing the
+    first NAL unit (H.265 VPS/SPS = 0x40/0x42, H.264 SPS = 0x67/0x27)."""
+    c = CODEC_BY_ID.get(media) or CODEC_BY_ID.get(media & 0x0F)
+    if c:
+        return c
+    i = payload.find(b'\x00\x00\x01', 0, 64)
+    if i >= 0 and i + 3 < len(payload):
+        b = payload[i + 3]
+        if (b >> 1) & 0x3F in (32, 33, 34):
+            return 'h265'
+        if b & 0x1F in (7, 8, 5):
+            return 'h264'
+    return None
+
+
 class XMFrameParser:
     """Turns the device's framed media byte stream into video frames.
 
@@ -347,7 +364,7 @@ class XMFrameParser:
             payload = bytes(b[pos + hl:pos + hl + ln])
             pos += hl + ln
             if kind == 0xFC:
-                self.codec = CODEC_BY_ID.get(media, self.codec)
+                self.codec = codec_from_header(media, payload) or self.codec
                 if fps:
                     self.fps = fps
                 self.width, self.height = w * 8, h * 8

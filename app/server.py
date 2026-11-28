@@ -33,7 +33,7 @@ from codecs_util import TrackState, MP4Writer, split_annexb  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATIC = os.path.join(HERE, 'static')
-VERSION = '1.1.0'
+VERSION = '1.1.1'
 # Per-user data (device list, passwords) lives outside the app so the app can be
 # replaced/updated and the source tree never contains anyone's settings.
 DATA_DIR = os.environ.get('LOCALNVR_DATA') or os.path.expanduser('~/Library/Application Support/LocalNVR')
