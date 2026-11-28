@@ -1,0 +1,13 @@
+# Personal settings, passwords and logs never belong in the repo
+config.json
+config.json.tmp
+*.log
+.chrome-window/
+chrome-window/
+# Build output and caches
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+icon/LocalNVR.iconset/
+icon/icon-*.png

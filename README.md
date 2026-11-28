@@ -1,0 +1,104 @@
+<p align="center"><img src="docs/icon.png" width="128" alt="LocalNVR icon"></p>
+
+# LocalNVR
+
+A fully local CCTV viewer for macOS that runs natively on Apple Silicon. It
+replaces the old Intel-only XMEye "VMS" desktop client: watch live cameras and
+play back and export recordings stored on XMEye / Xiongmai NVRs and DVRs,
+without any cloud account.
+
+Nothing leaves your network. The app runs a small server on `127.0.0.1` and
+shows the viewer in its own window.
+
+## Features
+
+- **Live view** in 1, 4, 6, 8, 9, 13, 16, 25 or 36 tile layouts, with paging,
+  page cycling, drag-and-drop tiles, full screen, and a double-click
+  full-quality view.
+- **Many devices at once**: several NVRs, plus any number of standalone cameras.
+- **Recordings** (XMEye / Xiongmai NVRs and DVRs): search by day and channel,
+  a zoomable timeline coloured by event type, and playback at 0.5× to 16×.
+- **Export** recordings to MP4 (QuickTime, Photos, VLC) or raw H.264/H.265,
+  either as whole files or as a time range across several channels. Exports
+  are saved to `~/Movies/LocalNVR Exports`.
+- **Camera types**
+  - XMEye / Xiongmai NVRs and DVRs (DVR-IP protocol on port 34567, or RTSP)
+  - ONVIF cameras and NVRs, with network discovery
+  - Any RTSP camera (`rtsp://…`, H.264 or H.265)
+  - MJPEG HTTP cameras, such as ESP32-CAM `http://…:81/stream`
+- **Light, Dark and Auto themes.**
+- Hardware video decoding in the browser engine (WebCodecs). It needs no
+  ffmpeg and nothing besides Python.
+
+## Install
+
+1. Download `LocalNVR-<version>-macOS.dmg` from
+   [Releases](../../releases/latest).
+2. Open the DMG and drag **LocalNVR** into **Applications**.
+3. The first time, **right-click LocalNVR → Open → Open**. The app isn't
+   notarised by Apple. If macOS still blocks it, go to **System Settings →
+   Privacy & Security** and click **Open Anyway**.
+4. Open **Devices → Add device** and enter your NVR or camera details.
+
+**Requirements**
+
+- macOS 12 or later, on Apple Silicon or Intel.
+- Python 3.8 or later. macOS doesn't include Python; get it free from
+  [python.org](https://www.python.org/downloads/macos/) or with
+  `brew install python`. LocalNVR uses only the standard library, so you don't
+  need to install any packages.
+- Google Chrome is recommended: LocalNVR opens in a clean app window. Without
+  Chrome it opens in your default browser.
+
+## Your settings and privacy
+
+- Device addresses, usernames and passwords are stored only on your Mac, in
+  `~/Library/Application Support/LocalNVR/config.json`. That file is readable
+  only by your user account.
+- The server listens only on `127.0.0.1`. It rejects requests from other
+  websites by checking the Host and Origin headers and requiring a custom
+  header on changes.
+- Nothing is sent to XMEye cloud servers or anywhere else.
+
+> **Tip:** XMEye NVRs lock the account for about 30 minutes after a few wrong
+> passwords. If you see "account locked", wait, or reboot the NVR. LocalNVR
+> backs off automatically instead of retrying.
+
+## Run from source
+
+```bash
+python3 app/server.py          # then open http://127.0.0.1:8765
+```
+
+## Build the Mac app and DMG
+
+```bash
+./build.sh                     # creates dist/LocalNVR.app and dist/LocalNVR-<version>-macOS.dmg
+```
+
+This uses only built-in macOS tools (`hdiutil`, `codesign` ad-hoc). Xcode isn't
+needed. To regenerate the icon from `icon/source.png`, run
+`python3 icon/make_icon.py && iconutil -c icns icon/LocalNVR.iconset -o icon/LocalNVR.icns`.
+
+## Project layout
+
+| Path | What |
+|------|------|
+| `app/server.py` | Local web server: device config, live hub, playback, export jobs |
+| `app/xm.py` | XMEye / Xiongmai DVR-IP ("Sofia") protocol client |
+| `app/rtsp.py` | RTSP client: RTP over TCP, Basic/Digest auth, H.264/H.265 |
+| `app/onvif.py` | ONVIF discovery and stream URIs |
+| `app/codecs_util.py` | H.264/H.265 parsing and the MP4 writer |
+| `app/static/` | Viewer UI (HTML/CSS/JS, WebCodecs player) |
+| `macos/` | App bundle launcher and Info.plist |
+| `icon/` | App icon source and generator |
+
+## Disclaimer
+
+This is an independent project, not affiliated with Xiongmai, XMEye or any
+camera maker. Use it only with cameras and recorders you own or are
+authorised to access.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
