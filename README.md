@@ -7,6 +7,8 @@
   <br><sub>Universal: Apple Silicon and Intel · macOS 13+ · <a href="https://github.com/DefaultUserNZ/LocalNVR/releases">All releases</a></sub>
 </p>
 
+<p align="center"><img src="docs/screenshot.png" width="900" alt="LocalNVR live view with four cameras in the 4-tile layout (example images)"></p>
+
 A fully local CCTV viewer for macOS that runs natively on Apple Silicon. It
 replaces the old Intel-only XMEye "VMS" desktop client: watch live cameras and
 play back and export recordings stored on XMEye / Xiongmai NVRs and DVRs,
@@ -37,6 +39,18 @@ viewer in its own window, with no browser needed.
   nothing besides Python.
 - Native menus and shortcuts: ⌘1/⌘2/⌘3 switch views, ⌃⌘F enters full screen,
   and ⇧⌘E opens the exports folder.
+
+## Screenshots
+
+**Playback & Export:** search a day's recordings on up to four channels,
+scrub the event timeline, and export a time range to MP4.
+
+<p align="center"><img src="docs/playback.png" width="900" alt="LocalNVR Playback and Export view with four channels, the event timeline and the recordings list (example images)"></p>
+
+**Devices:** add XMEye NVRs, ONVIF cameras (with network discovery) and
+RTSP / MJPEG cameras.
+
+<p align="center"><img src="docs/devices.png" width="900" alt="LocalNVR Devices view with a device list and the Edit device form"></p>
 
 ## Install
 
@@ -114,3 +128,9 @@ authorised to access.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+The example camera images in `docs/screenshot.png` and `docs/playback.png` are frames from
+"Fox (security camera footage)" by Mike's Birds, from
+[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fox_(security_camera_footage)_(27965679324).jpg),
+licensed [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
+They are cropped and overlaid with "Example image" text.
