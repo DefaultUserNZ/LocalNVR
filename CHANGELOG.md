@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.1 — 2026-12-05
 - **Sound in full view.** Double-click a camera to hear it. A Sound on / Sound
   off button (or the M key) mutes it, and the choice is remembered. Works with
   XMEye NVR audio (G.711) and RTSP cameras that send G.711, L16 or AAC audio.
