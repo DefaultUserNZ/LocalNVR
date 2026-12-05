@@ -121,6 +121,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
     func buildWindow() {
         let cfg = WKWebViewConfiguration()
         cfg.preferences.isElementFullscreenEnabled = true
+        // Let camera sound start from the click that opens full view.
+        cfg.mediaTypesRequiringUserActionForPlayback = []
         cfg.preferences.setValue(true, forKey: "developerExtrasEnabled")
         cfg.websiteDataStore = .default()
         webView = WKWebView(frame: .zero, configuration: cfg)
@@ -133,6 +135,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
                           styleMask: [.titled, .closable, .miniaturizable, .resizable],
                           backing: .buffered, defer: false)
         window.title = "LocalNVR"
+        // The page already shows the LocalNVR name and icon, so don't draw the
+        // title text. AppKit can also lay it out under the traffic lights
+        // after zooming or un-minimising. The title is still used by the
+        // Window menu, Mission Control and the Dock.
+        window.titleVisibility = .hidden
         window.minSize = NSSize(width: 900, height: 600)
         window.contentView = webView
         window.collectionBehavior.insert(.fullScreenPrimary)

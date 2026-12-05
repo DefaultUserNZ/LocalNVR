@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+- **Sound in full view.** Double-click a camera to hear it. A Sound on / Sound
+  off button (or the M key) mutes it, and the choice is remembered. Works with
+  XMEye NVR audio (G.711) and RTSP cameras that send G.711, L16 or AAC audio.
+  Tiles in the grid stay silent.
+- The **Full screen** button changes to **Exit full screen** while in full
+  screen, so you can get back to a normal, resizable window.
+- Fix: the window title could be drawn over the close / minimise / zoom buttons
+  after zooming or minimising. The title bar no longer shows the name, which the
+  app already shows at the top of the page.
+
 ## 1.2.0 — 2026-12-05
 - **Requires macOS 27 or later.** Still universal for Apple Silicon and Intel.
 - Live view keeps streams playing when you change the layout, swap tiles or edit
