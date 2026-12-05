@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/DefaultUserNZ/LocalNVR/releases/latest/download/LocalNVR-macOS.dmg"><img alt="Download for macOS" src="https://img.shields.io/badge/Download-macOS%20DMG-1d4ed8?style=for-the-badge&logo=apple&logoColor=white"></a>
-  <br><sub>Universal: Apple Silicon and Intel · macOS 13+ · <a href="https://github.com/DefaultUserNZ/LocalNVR/releases">All releases</a></sub>
+  <br><sub>Universal: Apple Silicon and Intel · macOS 27+ · <a href="https://github.com/DefaultUserNZ/LocalNVR/releases">All releases</a></sub>
 </p>
 
 <p align="center"><img src="docs/screenshot.png" width="900" alt="LocalNVR live view with four cameras in the 4-tile layout (example images)"></p>
@@ -65,7 +65,7 @@ RTSP / MJPEG cameras.
 
 **Requirements**
 
-- macOS 12 or later, on Apple Silicon or Intel.
+- macOS 27 or later, on Apple Silicon or Intel.
 - Python 3.8 or later. macOS doesn't include Python; get it free from
   [python.org](https://www.python.org/downloads/macos/) or with
   `brew install python`. LocalNVR uses only the standard library, so you don't
