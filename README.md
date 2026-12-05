@@ -23,6 +23,9 @@ viewer in its own window, with no browser needed.
 - **Live view** in 1, 4, 6, 8, 9, 13, 16, 25 or 36 tile layouts, with paging,
   page cycling, drag-and-drop tiles, full screen, and a double-click
   full-quality view.
+- **Sound** in the double-click full view, with a Sound on / off button (or the
+  M key). Works with XMEye NVR audio and RTSP cameras that send G.711, L16 or
+  AAC audio.
 - **Many devices at once**: several NVRs, plus any number of standalone cameras.
 - **Recordings** (XMEye / Xiongmai NVRs and DVRs): search by day and channel,
   a zoomable timeline coloured by event type, and playback at 0.5× to 16×.
