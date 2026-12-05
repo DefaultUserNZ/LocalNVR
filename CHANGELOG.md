@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0 — 2026-12-05
+- **Requires macOS 27 or later.** Still universal for Apple Silicon and Intel.
+- Live view keeps streams playing when you change the layout, swap tiles or edit
+  devices, instead of reconnecting every tile.
+- Clearer connection errors, such as "Camera didn't answer in time", instead of
+  raw network error text. Error badges are grey with a red dot.
+- Full view opens from the tile you double-clicked, has a Close button, and
+  returns focus to the tile when it closes. Esc closes it at any point.
+- Tiles can be selected with the keyboard (Tab, then Enter for full view), and
+  the HD button shows whether it is on.
+- Fix: "Live" could be drawn over the video when a running stream was added to a tile.
+
 ## 1.1.1 — 2026-11-29
 - Fix: recording playback showed a black screen, and exports failed, on NVRs whose
   firmware flags the codec byte (e.g. `0x13` for H.265). The codec is now read from
