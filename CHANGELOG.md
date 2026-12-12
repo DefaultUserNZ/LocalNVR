@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.2 — 2026-12-12
+- Fix: some ONVIF cameras were added with blank stream addresses, so their
+  tiles showed "Not an rtsp:// URL". The camera's reply was misread when it put
+  a line break after `<MediaUri>`. After updating, open **Devices** and click
+  **Reconnect** on the camera.
+- A channel with no stream address now says so, and how to fix it.
+
 ## 1.2.1 — 2026-12-05
 - **Sound in full view.** Double-click a camera to hear it. A Sound on / Sound
   off button (or the M key) mutes it, and the choice is remembered. Works with
