@@ -15,3 +15,6 @@ build/
 build.noindex/
 xcuserdata/
 *.xcuserstate
+
+# Local signing settings for build.sh (identity and notary profile names)
+sign.local
